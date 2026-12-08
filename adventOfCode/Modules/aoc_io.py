@@ -1,6 +1,14 @@
-from pathlib import Path
+import importlib
 import os
-from dotenv import load_dotenv; load_dotenv()
+from pathlib import Path
+
+try:
+    load_dotenv = importlib.import_module("dotenv").load_dotenv
+except ModuleNotFoundError:
+    load_dotenv = None
+
+if load_dotenv is not None:
+    load_dotenv()
 
 def input_path(year: int, day: int, file_name: str) -> Path:
     base = os.environ.get("AOC_INPUTS_DIR")

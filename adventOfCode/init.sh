@@ -1,6 +1,8 @@
 #!/bin/bash
-mkdir 20{15..23}
+y='2026'
 
-mkdir 20{15..23}/Day0{1..9}
+mkdir $y
 
-mkdir 20{15..23}/Day{10..25}
+mkdir $y/Day0{1..9}
+
+mkdir $y/Day{10..12}
