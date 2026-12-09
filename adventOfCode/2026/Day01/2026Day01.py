@@ -19,10 +19,21 @@ def load_inputs(file_name: str) -> list[str]:
 def part1(file_name: str) -> int:
     inputs = load_inputs(file_name)
     counts = Counter(inputs)
-    return 3
+    ordered = counts.most_common(3)
+    result = 1
+    for id in ordered:
+        result *= int(id[0])
+    return result
 
 def part2(file_name: str) -> int:
-    return 0
+    inputs = load_inputs(file_name)
+    counts = Counter(inputs)
+    ordered = counts.most_common()
+    result = 1
+    for i in range(3):
+        id = ordered[len(ordered) - i - 1] 
+        result *= int(id[0])
+    return result
 
 
 def main():
@@ -49,7 +60,7 @@ def test_part1():
 
 
 def test_part2():
-    expected = 0
+    expected = 193050
     file_name = "sample.txt"
     result = part2(file_name)
     assert expected == result
