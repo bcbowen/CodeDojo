@@ -43,9 +43,11 @@ def part1(program: str) -> int:
 def get_max_distance_index(current_index: int, letters: list[str], distances: dict[str, list[tuple[str, int]]]) -> tuple[int, int]:
     if current_index == len(letters) - 1: 
         return (current_index, 0)
-    
-    for letter, dist in distances[letters[current_index]]:
-        for i in range(current_index + 1, len(letters)):
+
+    previous_index = current_index - 1
+
+    for letter, dist in distances[letters[previous_index]]:
+        for i in range(current_index, len(letters)):
             if letters[i] == letter: 
                 return (i, dist)
     return (current_index, 0)
@@ -56,10 +58,12 @@ def part2(program: str) -> tuple[int, str]:
     # finding max distance from current letter
     # 1: r
     # 2: b -> look for r here
-    dist = 0
+    
     letters = [c for c in program]
     distances = load_distances()
-    index = 0
+    # first_match = next((t for t in data if t[0] == 2), None)
+    _, dist = next((d for d in distances[letters[0]] if d[0] == letters[0]), ('r', 6))
+    index = 1
     while index < len(letters): 
         new_index, next_dist = get_max_distance_index(index, letters, distances)
         letters[new_index], letters[index] = letters[index], letters[new_index]
